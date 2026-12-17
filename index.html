@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Werremeyer Journey</title>
+  <meta name="description" content="How Mark Werremeyer's family came from Westerkappeln in Westphalia to St. Charles County, Missouri, and later spread to Illinois, Indiana and Florida, with dates and sources.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f5d8a'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Family migration map and timeline</p>
+      <h1>The Werremeyer Journey</h1>
+      <p class="summary">How Mark Werremeyer's family came from Westerkappeln in Westphalia to St. Charles County, Missouri, and later spread to Illinois, Indiana and Florida, with dates and sources.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#map">Migration map</a>
+        <a href="#line">The family line</a>
+        <a href="#werre">The Werre river story</a>
+        <a href="#europe">Europe before 1833</a>
+        <a href="#still">Still to find</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="map" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Migration map</h2>
+          <p class="caption">Tap a pin or a timeline stop to see its details. Switch views to zoom in on Germany or the United States.</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="Map view">
+          <button type="button" class="view-btn is-active" data-view="atlantic" aria-pressed="true">Atlantic crossing</button>
+          <button type="button" class="view-btn" data-view="germany" aria-pressed="false">Germany</button>
+          <button type="button" class="view-btn" data-view="america" aria-pressed="false">United States</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-col">
+          <div id="map-canvas" class="map-frame"><div id="leaflet-map" role="region" aria-label="Map of the Werremeyer migration"></div></div>
+          <div class="legend" aria-label="Map legend">
+            <span class="legend-item"><svg width="30" height="8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" class="lg-story" stroke-width="3" stroke-dasharray="7 5"/></svg>Typical route, family story, not documented</span>
+            <span class="legend-item"><svg width="30" height="8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" class="lg-blue" stroke-width="3"/></svg>Later moves between recorded family places</span>
+            <span class="legend-item"><svg width="30" height="8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" class="lg-westen" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/></svg>Westenkuehler route, 1834 (published biography, 1895)</span>
+            <span class="legend-item"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" class="lg-blue-fill"/></svg>Recorded family place</span>
+            <span class="legend-item"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" class="lg-lotte"/></svg>Lotte, 1580 (Germany view, surname only)</span>
+            <span class="legend-item"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" class="lg-story-fill" stroke-dasharray="3 2"/></svg>Possible stop on the route</span>
+            <span class="legend-item"><svg width="22" height="14" aria-hidden="true"><ellipse cx="11" cy="7" rx="10" ry="6" class="lg-werre" stroke-dasharray="3 3"/></svg>Werre river area</span>
+          </div>
+          <div id="detail" class="detail" aria-live="polite"></div>
+        </div>
+
+        <aside class="timeline-col">
+          <div class="tl-heading">Timeline</div>
+          <ol id="timeline" class="timeline"></ol>
+          <div class="tl-heading tl-heading-westen">Westenkuehler route, 1834</div>
+          <div class="tl-sub">Mena's parents, from a published biography of 1895</div>
+          <ol id="timeline-westen" class="timeline"></ol>
+        </aside>
+      </div>
+
+      <p class="note">The dashed route from Germany through Bremen or Bremerhaven, New Orleans and up the Mississippi is a typical route for German emigrants to Missouri in the 1830s and matches the family story of arrival through New Orleans. It is not backed by a ship or arrival record yet. The dotted line in a third colour is the Westenkuehler route of 1834, from Prussia to Baltimore, New York, St. Louis and a farm in St. Charles County, as told in a published biography of 1895; the ocean leg starts at the German coast because their port of departure is not named. Solid lines join places where the family is recorded later; they show the move from one home to the next, not the roads or rail lines travelled.</p>
+    </section>
+
+    <section id="line" class="section">
+      <h2>The family line</h2>
+      <p class="caption">Find a Grave pages are written by contributors and not yet checked against original documents, so those links are marked likely. Census and newspaper records are marked confirmed.</p>
+      <div id="line-rows" class="rows"></div>
+      <div id="mena-rows" class="rows rows-mena"></div>
+      <p>Kermith and Loretta's other son, Kermith Jr. (Mark's uncle, born about 1946), married Marilyn J. Murray; the couple lived in Bourbonnais, Illinois, in 1995. Jack R. (born about 1948) was another son.</p>
+    </section>
+
+    <section id="werre" class="section">
+      <h2>The Werre river story</h2>
+      <p>The family story says the name comes from the area of Germany near the Werre river, which flows through Herford, Bad Salzuflen, Löhne and Bad Oeynhausen. Westerkappeln, where Stephen was born, lies about 50 miles west of there, in the Tecklenburger Land. The faint dashed area on the Germany view marks the Werre towns as the family story places them.</p>
+      <p>Names ending in -meyer or -meier began as farm names and are common in Westphalia, so Werremeyer may have started as the name of a farm.</p>
+    </section>
+
+    <section id="still" class="section">
+      <h2>Still to find</h2>
+      <ul class="still-list">
+        <li>Stephen Heinrich's parents, and whether he had a twin brother Herman Heinrich.</li>
+        <li>Stephen's ship, his port of departure and his port of entry, to test the New Orleans story.</li>
+        <li>The town in Indiana where Kermith's sons were born in the late 1940s.</li>
+        <li>Records that back up the Find a Grave links between generations, such as church, census and death records.</li>
+      </ul>
+    </section>
+
+    <section id="europe" class="section">
+      <h2>Europe before 1833: surname history</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="row-lead">1580</div>
+          <div class="row-body">
+            <div class="row-title"><a href="https://www.wn.de/muensterland/kreis-steinfurt/westerkappeln/namen-im-tecklenburger-land/wohnte-der-erste-wermeyer-an-einer-landwehr-1724101" target="_blank" rel="noopener noreferrer">"Steffan Wermeiers" named in Lotte, Tecklenburg</a> <span class="badge badge-likely">Likely</span></div>
+            <p class="row-detail">Lotte lies right next to Westerkappeln. This is surname history only; no link to Stephen Heinrich's family is proven. Lotte is marked on the Germany view of the map.</p>
+          </div>
+        </div>
+      </div>
+      <p>The same article says the forms Werremeyer and Werremeier appear in the Tecklenburg area from the 1500s, and that "Werre-" might come from an old word for a dispute or from the Werre river. So the Werre river is one possible origin of the name, not a settled one.</p>
+      <p>Earlier generations of the line, and a map of the family's spread through Europe, will be added here as records turn up.</p>
+    </section>
+
+    <section id="sources" class="section">
+      <h2>Sources</h2>
+      <ul id="sources-list" class="sources"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">The Werremeyer Journey · Base map tiles © OpenStreetMap contributors · River centreline: Natural Earth</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

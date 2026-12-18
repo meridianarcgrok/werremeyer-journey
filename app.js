@@ -239,6 +239,7 @@
   function setView(v, animate) {
     state.view = v;
     document.querySelectorAll(".view-btn").forEach(function (b) {
+      if (!b.hasAttribute("data-view")) return;
       var on = b.getAttribute("data-view") === v;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -368,6 +369,8 @@
     });
   }
 
+  window.WJMap = { showStop: function (id) { select(id, {}); } };
+
   function init() {
     setTiles();
     renderTimeline($("#timeline"), null);
@@ -384,7 +387,7 @@
       srcList.appendChild(li);
     });
 
-    document.querySelectorAll(".view-btn").forEach(function (b) {
+    document.querySelectorAll(".view-btn[data-view]").forEach(function (b) {
       b.addEventListener("click", function () { setView(b.getAttribute("data-view"), true); });
     });
     map.on("popupopen", function (e) {

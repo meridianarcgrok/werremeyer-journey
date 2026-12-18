@@ -8,6 +8,7 @@ window.WJ = (function () {
   var CENSUS = { label: "1950 U.S. census, Burnham, Illinois (original page)", href: "https://1950census.archives.gov/iiif/2/1950census%2F43290879-Illinois%2F43290879-Illinois-233527%2F43290879-Illinois-233527-0027.jpg/full/full/0/default.jpg" };
   var CHAPMAN = { label: "Portrait and Biographical Record of St. Charles, Lincoln and Warren Counties, Missouri (Chapman, 1895)", href: "https://archive.org/details/portraitbiographica00chap" };
   var WN = { label: "Westfälische Nachrichten: names in the Tecklenburger Land", href: "https://www.wn.de/muensterland/kreis-steinfurt/westerkappeln/namen-im-tecklenburger-land/wohnte-der-erste-wermeyer-an-einer-landwehr-1724101" };
+  var STJOHN = { label: "St. John UCC, Index of Official Acts 1868–1952, introduction", href: "https://faithconnector.s3.amazonaws.com/2302/files/st._john_ucc_index_of_official_acts_1868-1952_introduction.pdf" };
   var MURRAY = { label: "NWI Times, 1995 Murray obituary", href: "https://www.nwitimes.com/uncategorized/obituaries/article_e8434769-6378-53c0-b9d0-24e8c65511e2.html" };
 
   var STOPS = [
@@ -171,8 +172,105 @@ window.WJ = (function () {
     { title: "1950 U.S. census, Burnham, Illinois", href: CENSUS.href, site: "National Archives" },
     { title: "1995 Murray obituary, naming Marilyn J. (Kermit) Werremeyer of Bourbonnais", href: MURRAY.href, site: "NWI Times" },
     { title: "Portrait and Biographical Record of St. Charles, Lincoln and Warren Counties, Missouri (1895), Westenkuehler sketch", href: CHAPMAN.href, site: "Internet Archive" },
+    { title: "St. John UCC, Index of Official Acts 1868–1952: introduction (founding of the congregation)", href: STJOHN.href, site: "St. John United Church of Christ, St. Charles" },
     { title: "Names in the Tecklenburger Land: did the first Wermeyer live by a Landwehr?", href: WN.href, site: "Westfälische Nachrichten" }
   ];
 
-  return { STOPS: STOPS, KIND_LABEL: KIND_LABEL, PLACES: PLACES, PINS: PINS, WERRE: WERRE, MISSISSIPPI: MISSISSIPPI, LINE: LINE, MENA_PARENTS: MENA_PARENTS, SOURCES: SOURCES, WN: WN };
+
+  /* ---------- Family tree people ---------- */
+  var FAMILY = { label: "Family information from Mark" };
+  var PEOPLE = [
+    { id: "mark", name: "Mark Werremeyer", gen: 1, group: "direct", shortRel: "You", rel: "Mark, the family historian",
+      living: true, parents: ["father", "kathleen"], status: "Family account", statusClass: "badge-family",
+      birth: null, notes: ["Places and dates are not recorded on this page yet."] },
+    { id: "melissa", name: "Melissa", gen: 1, group: "direct", shortRel: "Sister", rel: "Mark's sister",
+      parents: ["father", "kathleen"], status: "Family account", statusClass: "badge-family",
+      birth: null, childrenNote: "Not recorded yet" },
+
+    { id: "father", name: "Mark Werremeyer", gen: 2, group: "direct", shortRel: "Father", rel: "Mark's father",
+      lifespan: "Dates not recorded yet", parents: ["kermith", "loretta"], spouses: ["kathleen"], status: "Family account", statusClass: "badge-family",
+      notes: ["Son of Kermith and Loretta."] },
+    { id: "kathleen", name: "Kathleen (Mitoraj) Werremeyer", gen: 2, group: "direct", shortRel: "Mother", rel: "Mark's mother",
+      lifespan: "Dates not recorded yet", spouses: ["father"], status: "Family account", statusClass: "badge-family",
+      parentsNote: "Mitoraj maternal branch — ready to trace",
+      notes: ["Maiden name Mitoraj.", "Maternal line — ready to trace. Her Mitoraj parents and earlier generations will be added as they are traced."] },
+
+    { id: "kermith", name: "Kermith Aloysious Werremeyer", gen: 3, group: "direct", shortRel: "Grandfather", rel: "Mark's paternal grandfather",
+      born: "1919", died: "2003", parents: ["otto", "viola"], spouses: ["loretta"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "17 Aug 1919, St. Charles, Missouri", death: "18 Nov 2003, Brandon, Florida",
+      notes: ["Managed a Sears store in Illinois, according to the family.", "In April 1950 he lived in Burnham, Illinois, age 30, as a division manager at a retail department store, with Loretta and sons Kermith (4) and Jack R. (2).", "Buried at Hillsboro Memorial Cemetery.", "The 1950 census and the family account are confirmed; the exact dates come from Find a Grave, which is marked likely."],
+      sources: [KERMITH, CENSUS], mapStop: "brandon", mapLabel: "Brandon, Florida, 2003" },
+    { id: "loretta", name: "Loretta Mary Kohler", gen: 3, group: "direct", shortRel: "Grandmother", rel: "Mark's paternal grandmother",
+      born: "1922", died: "2009", spouses: ["kermith"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "20 Aug 1922, Indiana", death: "16 Jun 2009",
+      notes: ["In April 1950 she lived in Burnham, Illinois, age 27, and worked as a cashier at a dress store."],
+      sources: [CENSUS, KERMITH], mapStop: "burnham", mapLabel: "Burnham, Illinois, 1950" },
+    { id: "kjr", name: "Kermith Werremeyer Jr.", gen: 2, group: "sibling", shortRel: "Uncle", rel: "Mark's uncle, son of Kermith and Loretta",
+      born: "c. 1946", parents: ["kermith", "loretta"], spouses: ["marilyn"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "about 1946, Indiana", death: null,
+      notes: ["Age 4 in the April 1950 census, born in Indiana; the town is not known."],
+      sources: [CENSUS, MURRAY], mapStop: "bourbonnais", mapLabel: "Bourbonnais, Illinois, 1995" },
+    { id: "marilyn", name: "Marilyn J. Murray", gen: 2, group: "sibling", shortRel: "Aunt", rel: "Mark's aunt, wife of Kermith Jr.",
+      spouses: ["kjr"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: null, death: null,
+      notes: ["A 1995 obituary names \"Marilyn J. (Kermit) Werremeyer of Bourbonnais, Illinois\"."],
+      sources: [MURRAY], mapStop: "bourbonnais", mapLabel: "Bourbonnais, Illinois, 1995" },
+    { id: "jack", name: "Jack R. Werremeyer", gen: 2, group: "sibling", shortRel: "Uncle", rel: "Mark's uncle, son of Kermith and Loretta",
+      born: "c. 1948", parents: ["kermith", "loretta"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "about 1948, Indiana", death: null,
+      notes: ["Age 2 in the April 1950 census, born in Indiana; the town is not known."],
+      sources: [CENSUS], mapStop: "indiana", mapLabel: "Indiana, late 1940s (timeline)" },
+
+    { id: "otto", name: "Otto Herman Heinrich Werremeyer", gen: 4, group: "direct", shortRel: "Great-grandfather", rel: "Mark's paternal great-grandfather",
+      born: "1890", died: "1961", parents: ["ernst", "catharina"], spouses: ["viola"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "25 Nov 1890, St. Charles, Missouri", death: "17 May 1961, Burnham, Illinois",
+      notes: ["In April 1950 he lived in Burnham, Illinois, age 59, next door to Kermith, and worked as a saw operator for a bus builder.", "That he was Kermith's father comes from Find a Grave and the family, and is marked likely."],
+      sources: [OTTO, CENSUS], mapStop: "burnham", mapLabel: "Burnham, Illinois" },
+    { id: "viola", name: "Viola Mary Borgilt", gen: 4, group: "direct", shortRel: "Great-grandmother", rel: "Mark's paternal great-grandmother",
+      born: "1897", died: "1961", parents: ["franz", "fredelina"], spouses: ["otto"], status: "Confirmed", statusClass: "badge-confirmed",
+      birth: "17 Jul 1897, St. Charles, Missouri", death: "23 Mar 1961, Burnham, Illinois",
+      notes: ["In April 1950 she lived in Burnham, Illinois, age 62, next door to Kermith."],
+      sources: [VIOLA, CENSUS], mapStop: "burnham", mapLabel: "Burnham, Illinois" },
+
+    { id: "ernst", name: "Ernst Friedrich William Werremeyer", gen: 5, group: "direct", shortRel: "2× great-grandfather", rel: "Mark's paternal 2× great-grandfather",
+      born: "1855", died: "1931", parents: ["stephen", "mena"], spouses: ["catharina"], status: "Likely", statusClass: "badge-likely",
+      birth: "10 May 1855, St. Charles, Missouri", death: "10 Jun 1931, Burnham, Illinois",
+      notes: ["Married Catharina Moeller on 13 May 1879 in St. Charles.", "Buried in Elmwood Cemetery, Hammond, Indiana."],
+      sources: [ERNST], mapStop: "hammond", mapLabel: "Hammond, Indiana, 1931" },
+    { id: "catharina", name: "Catharina Marie Wilhelmina Moeller", gen: 5, group: "direct", shortRel: "2× great-grandmother", rel: "Mark's paternal 2× great-grandmother",
+      born: "1859", died: "1899", spouses: ["ernst"], status: "Likely", statusClass: "badge-likely",
+      birth: "31 Mar 1859", death: "9 Oct 1899, St. Charles, Missouri",
+      sources: [ERNST], mapStop: "stcharles", mapLabel: "St. Charles, Missouri" },
+    { id: "franz", name: "Franz Adolph Borgilt", gen: 5, group: "collateral", shortRel: "Viola's father", rel: "Viola's father, Mark's paternal 2× great-grandfather",
+      born: "1854", died: "1906", spouses: ["fredelina"], status: "Likely", statusClass: "badge-likely",
+      birth: "1854", death: "1906", sources: [VIOLA] },
+    { id: "fredelina", name: "Fredelina Kuhlman", gen: 5, group: "collateral", shortRel: "Viola's mother", rel: "Viola's mother, Mark's paternal 2× great-grandmother",
+      born: "1859", died: "1937", spouses: ["franz"], status: "Likely", statusClass: "badge-likely",
+      birth: "1859", death: "1937", sources: [VIOLA] },
+
+    { id: "stephen", name: "Stephen Heinrich Werremeyer", gen: 6, group: "direct", shortRel: "3× great-grandfather", rel: "Mark's paternal 3× great-grandfather, the immigrant",
+      born: "1809", died: "1888", spouses: ["mena"], status: "Likely", statusClass: "badge-likely",
+      birth: "30 Jul 1809, Westerkappeln, Westphalia, Germany", death: "3 Mar 1888, St. Charles, Missouri",
+      notes: ["Cabinet maker. Emigrated about 1833 and settled in St. Charles County, Missouri.", "Reportedly the twin of Herman Heinrich.", "His ship and port of arrival are not known yet; the family story says New Orleans.",
+        "On 1 Mar 1868 he chaired the founding meeting of St. John's Evangelical Congregation (St. John UCC) in St. Charles, Missouri, at Third and Madison, and served as one of its first four trustees and a charter member."],
+      sources: [STEPHEN, STJOHN], mapStop: "westerkappeln", mapLabel: "Westerkappeln, 1809" },
+    { id: "mena", name: "Katharina Wilhelmina Sophia \"Mena\" Westenkuehler", gen: 6, group: "direct", shortRel: "3× great-grandmother", rel: "Mark's paternal 3× great-grandmother",
+      born: "1823", died: "1885", parents: ["hermann", "maryw"], spouses: ["stephen"], status: "Likely", statusClass: "badge-likely",
+      birth: "16 Aug 1823", death: "25 Apr 1885, St. Charles, Missouri",
+      notes: ["An 1895 biography of her brother says \"Minnie married Stephen H. Wermeier, and with her husband is deceased.\""],
+      sources: [STEPHEN, CHAPMAN], mapStop: "stcharles", mapLabel: "St. Charles, Missouri" },
+
+    { id: "hermann", name: "Hermann Henry Westenkuehler", gen: 7, group: "collateral", shortRel: "Mena's father", rel: "Mena's father, Mark's paternal 4× great-grandfather",
+      born: "1796", died: "1869", spouses: ["maryw"], status: "Likely: published biography, 1895", statusClass: "badge-westen",
+      birth: "1796, Prussia", death: "21 Dec 1869",
+      notes: ["In 1834 he and Mary came from Prussia to Baltimore, went on to New York, took a steamboat to St. Louis, and settled on a farm in St. Charles County.", "Their son Henry William was born 22 Dec 1832 in Prussia.", "From a published biography of 1895, not an original record."],
+      sources: [CHAPMAN], mapStop: "w_baltimore", mapLabel: "Baltimore, 1834" },
+    { id: "maryw", name: "Mary (Mena's mother)", gen: 7, group: "collateral", shortRel: "Mena's mother", rel: "Mena's mother, Mark's paternal 4× great-grandmother",
+      born: "1800", died: "1844", spouses: ["hermann"], status: "Likely: published biography, 1895", statusClass: "badge-westen",
+      birth: "1800", death: "23 Sep 1844",
+      notes: ["Her maiden name is not recorded in the biography.", "Came to America with Hermann in 1834 by way of Baltimore."],
+      sources: [CHAPMAN], mapStop: "w_baltimore", mapLabel: "Baltimore, 1834" }
+  ];
+
+  return { PEOPLE: PEOPLE, STOPS: STOPS, KIND_LABEL: KIND_LABEL, PLACES: PLACES, PINS: PINS, WERRE: WERRE, MISSISSIPPI: MISSISSIPPI, LINE: LINE, MENA_PARENTS: MENA_PARENTS, SOURCES: SOURCES, WN: WN };
 })();

@@ -18,7 +18,7 @@
       <p class="summary">How Mark Werremeyer's family came from Westerkappeln in Westphalia to St. Charles County, Missouri, and later spread to Illinois, Indiana and Florida, with dates and sources.</p>
       <nav class="toc" aria-label="On this page">
         <a href="#map">Migration map</a>
-        <a href="#line">The family line</a>
+        <a href="#tree">Family tree</a>
         <a href="#werre">The Werre river story</a>
         <a href="#europe">Europe before 1833</a>
         <a href="#still">Still to find</a>
@@ -68,12 +68,61 @@
       <p class="note">The dashed route from Germany through Bremen or Bremerhaven, New Orleans and up the Mississippi is a typical route for German emigrants to Missouri in the 1830s and matches the family story of arrival through New Orleans. It is not backed by a ship or arrival record yet. The dotted line in a third colour is the Westenkuehler route of 1834, from Prussia to Baltimore, New York, St. Louis and a farm in St. Charles County, as told in a published biography of 1895; the ocean leg starts at the German coast because their port of departure is not named. Solid lines join places where the family is recorded later; they show the move from one home to the next, not the roads or rail lines travelled.</p>
     </section>
 
-    <section id="line" class="section">
-      <h2>The family line</h2>
-      <p class="caption">Find a Grave pages are written by contributors and not yet checked against original documents, so those links are marked likely. Census and newspaper records are marked confirmed.</p>
-      <div id="line-rows" class="rows"></div>
-      <div id="mena-rows" class="rows rows-mena"></div>
-      <p>Kermith and Loretta's other son, Kermith Jr. (Mark's uncle, born about 1946), married Marilyn J. Murray; the couple lived in Bourbonnais, Illinois, in 1995. Jack R. (born about 1948) was another son.</p>
+    <section id="tree" class="section">
+      <span id="line" class="anchor-alias" aria-hidden="true"></span>
+      <div class="section-head">
+        <div>
+          <h2>Family tree</h2>
+          <p class="caption">Tap any person to see their details and highlight their ancestors and descendants. Tap a name in the details to jump to that person. Kathleen's Mitoraj maternal branch is ready to trace.</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="Family tree view">
+          <button type="button" class="tree-tab tree-view-btn is-active" data-treeview="tree" aria-pressed="true">Interactive tree</button>
+          <button type="button" class="tree-tab tree-view-btn" data-treeview="list" aria-pressed="false">Generation list</button>
+        </div>
+      </div>
+
+      <div id="tree-interactive">
+        <div class="tree-toolbar">
+          <div class="view-switch" role="group" aria-label="Which branches to show">
+            <button type="button" class="tree-tab tree-filter-btn is-active" data-filter="all" aria-pressed="true">All branches</button>
+            <button type="button" class="tree-tab tree-filter-btn" data-filter="direct" aria-pressed="false">Direct line</button>
+            <button type="button" class="tree-tab tree-filter-btn" data-filter="siblings" aria-pressed="false">Siblings &amp; in-laws</button>
+          </div>
+          <div class="tree-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="tree-zoom-btn" id="tree-zoom-out" aria-label="Zoom out">−</button>
+            <span id="tree-zoom-label" class="tree-zoom-label">100%</span>
+            <button type="button" class="tree-zoom-btn" id="tree-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="tree-zoom-btn tree-zoom-fit" id="tree-zoom-fit">Fit</button>
+            <button type="button" class="tree-zoom-btn tree-zoom-fit" id="tree-reset">Reset</button>
+          </div>
+        </div>
+        <div class="tree-layout">
+          <div class="tree-col">
+            <div id="tree-stage" class="tree-stage" tabindex="0" aria-label="Family tree diagram, scroll sideways to see more">
+              <div id="tree-scaler" class="tree-scaler">
+                <div id="tree-inner" class="tree-inner">
+                  <svg id="tree-svg" class="tree-svg" aria-hidden="true"></svg>
+                  <div id="tree-cards" class="tree-cards"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tree-legend" aria-label="Tree legend">
+              <span class="legend-item"><span class="tl-swatch tl-swatch-sel"></span>Selected person</span>
+              <span class="legend-item"><span class="tl-swatch tl-swatch-line"></span>Ancestors and descendants</span>
+              <span class="legend-item"><svg width="30" height="8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" class="lg-hot" stroke-width="3"/></svg>Line of descent</span>
+              <span class="legend-item"><span class="tl-swatch tl-swatch-couple"></span>Married couple joined by a bar</span>
+            </div>
+          </div>
+          <aside id="tree-detail" class="tree-detail" aria-live="polite"></aside>
+        </div>
+      </div>
+
+      <div id="tree-list" hidden>
+        <p class="caption">Find a Grave pages are written by contributors and not yet checked against original documents, so those links are marked likely. Census and newspaper records are marked confirmed.</p>
+        <div id="line-rows" class="rows"></div>
+        <div id="mena-rows" class="rows rows-mena"></div>
+        <p>Kermith and Loretta's other son, Kermith Jr. (Mark's uncle, born about 1946), married Marilyn J. Murray; the couple lived in Bourbonnais, Illinois, in 1995. Jack R. (born about 1948) was another son.</p>
+      </div>
     </section>
 
     <section id="werre" class="section">
@@ -120,5 +169,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="tree.js"></script>
 </body>
 </html>
